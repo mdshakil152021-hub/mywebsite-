@@ -1,0 +1,399 @@
+‎<!DOCTYPE html>
+‎<html lang="bn">
+‎<head>
+‎<meta charset="UTF-8">
+‎<meta name="viewport" content="width=device-width, initial-scale=1.0">
+‎<title>ধামাকা অফার ইন্টারনেট অ্যান্ড মিনিট</title>
+‎<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+‎<style>
+‎:root{--blue:#0b3aa8;--blue2:#1e6bff;--yellow:#ffd21f;--red:#e21b23;--dark:#07184d;--white:#fff;--green:#18b45b}
+‎*{margin:0;padding:0;box-sizing:border-box}
+‎html{scroll-behavior:smooth}
+‎body{font-family:'Hind Siliguri',sans-serif;background:linear-gradient(160deg,#eaf3ff,#cfe3ff 50%,#e8f7ee);color:#12224d;min-height:100vh;overflow-x:hidden}
+‎
+‎/* মেনু */
+‎.nav{position:sticky;top:0;z-index:50;margin:10px;background:linear-gradient(90deg,var(--blue),var(--blue2));border:3px solid #fff;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:6px 12px;box-shadow:0 8px 24px rgba(11,58,168,.35)}
+‎.nav ul{list-style:none;display:flex;gap:4px;flex-wrap:wrap}
+‎.nav a{color:#fff;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:10px;display:block;transition:.25s}
+‎.nav a:hover,.nav a.active{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+‎.support{background:var(--yellow);color:var(--dark);font-weight:700;padding:6px 14px;border-radius:30px;font-size:14px;animation:pulse 2s infinite}
+‎@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+‎
+‎/* ব্যানার */
+‎.hero{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;align-items:center;max-width:1200px;margin:20px auto;padding:20px;position:relative}
+‎.hero-photo{position:relative;display:flex;justify-content:center}
+‎.hero-photo img{width:100%;max-width:380px;border-radius:30px;border:5px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:float 4s ease-in-out infinite}
+‎.hero-photo::before{content:'';position:absolute;inset:-14px;border-radius:40px;background:conic-gradient(var(--yellow),var(--red),var(--blue2),var(--green),var(--yellow));filter:blur(18px);opacity:.6;z-index:-1;animation:spin 8s linear infinite}
+‎@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+‎@keyframes spin{to{transform:rotate(360deg)}}
+‎.hero-text{text-align:center}
+‎.crown{font-size:48px;animation:float 3s ease-in-out infinite}
+‎.hero-title{font-size:clamp(44px,8vw,86px);font-weight:700;line-height:1.05;color:#fff;background:var(--red);display:inline-block;padding:6px 30px;transform:rotate(-2deg);border-radius:10px;text-shadow:3px 3px 0 var(--dark);animation:pop 1.2s both}
+‎.hero-sub{display:inline-block;margin-top:14px;background:var(--yellow);color:var(--dark);font-size:clamp(20px,3.5vw,34px);font-weight:700;padding:8px 28px;border-radius:40px;border:3px solid var(--blue)}
+‎.hero-sub b{color:var(--red)}
+‎@keyframes pop{0%{transform:scale(.2) rotate(-12deg);opacity:0}70%{transform:scale(1.1) rotate(-2deg)}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+‎.badge-5g{position:absolute;top:0;right:10px;font-size:34px;font-weight:700;color:var(--blue);animation:float 3s ease-in-out infinite}
+‎
+‎@media(max-width:800px){.hero{grid-template-columns:1fr}.nav{flex-direction:column;gap:6px}}
+‎</style>
+‎</head>
+‎<body>
+‎
+‎<nav class="nav">
+‎  <ul>
+‎    <li><a href="#home" class="active">🏠 হোম</a></li>
+‎    <li><a href="#offers">সকল অফার</a></li>
+‎    <li><a href="#operators">সিম অনুযায়ী অফার</a></li>
+‎    <li><a href="#payment">পেমেন্ট পদ্ধতি</a></li>
+‎    <li><a href="#help">সাহায্য</a></li>
+‎    <li><a href="#contact">যোগাযোগ</a></li>
+‎  </ul>
+‎  <div class="support">🎧 ২৪/৭ সাপোর্ট</div>
+‎</nav>
+‎
+‎<section class="hero" id="home">
+‎  <div class="hero-photo">
+‎    <!-- নিচের ফাইলের নাম আপনার ছবির নাম দিয়ে বদলে নিন -->
+‎    <img src="myphoto.png" alt="ধামাকা অফার">
+‎  </div>
+‎  <div class="hero-text">
+‎    <div class="crown">👑</div>
+‎    <div class="hero-title">ধামাকা অফার</div><br>
+‎    <div class="hero-sub">মিনিট <b>&amp;</b> ইন্টারনেটে</div>
+‎    <div class="badge-5g">📶 4G/5G</div>
+‎  </div>
+‎</section>
+‎
+‎<!-- অংশ ২ এখানে থেকে শুরু হবে -->
+‎/* অপারেটর ট্যাব */
+‎.section{max-width:1200px;margin:30px auto;padding:0 20px}
+‎.section h2{text-align:center;font-size:clamp(26px,5vw,40px);color:var(--dark);margin-bottom:18px}
+‎.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+‎.tab{border:3px solid #fff;background:#fff;border-radius:16px;padding:10px 18px;font:700 16px 'Hind Siliguri';cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px rgba(0,0,0,.15);transition:.3s;animation:slideUp .6s both}
+‎.tab:nth-child(2){animation-delay:.1s}.tab:nth-child(3){animation-delay:.2s}.tab:nth-child(4){animation-delay:.3s}.tab:nth-child(5){animation-delay:.4s}.tab:nth-child(6){animation-delay:.5s}
+‎.tab:hover{transform:translateY(-5px) scale(1.05)}
+‎.tab.on{background:var(--blue);color:#fff;transform:scale(1.08)}
+‎.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+‎@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+‎
+‎/* ধরনের বাটন */
+‎.types{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+‎.type{padding:7px 18px;border-radius:30px;border:2px solid var(--blue);background:transparent;color:var(--blue);font:600 15px 'Hind Siliguri';cursor:pointer;transition:.25s}
+‎.type.on,.type:hover{background:var(--blue);color:#fff}
+‎
+‎/* অফারের কার্ড */
+‎.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+‎.card{position:relative;background:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgba(11,58,168,.18);overflow:hidden;border-top:6px solid var(--c,#1e6bff);animation:slideUp .6s both;transition:.3s}
+‎.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 20px 40px rgba(11,58,168,.3)}
+‎.card .tag{position:absolute;top:12px;right:-30px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 34px;transform:rotate(40deg)}
+‎.card h3{font-size:22px;color:var(--dark);margin-bottom:6px}
+‎.card .price{font-size:34px;font-weight:700;color:var(--red)}
+‎.card .meta{color:#4a5a86;margin:6px 0 14px;font-size:15px}
+‎.btns{display:flex;flex-direction:column;gap:8px}
+‎.order{position:relative;border:none;border-radius:14px;padding:12px;font:700 16px 'Hind Siliguri';color:#fff;cursor:pointer;overflow:hidden;z-index:1;transition:.25s}
+‎.order::before{content:'';position:absolute;inset:0;background:var(--logo) center/contain no-repeat;opacity:.22;filter:blur(2px);z-index:-1}
+‎.order.web{background:linear-gradient(90deg,var(--blue),var(--blue2))}
+‎.order.wa{background:linear-gradient(90deg,#128c4a,#25d366)}
+‎.order:hover{transform:scale(1.04)}
+‎<section class="section" id="operators">
+‎  <h2>🔥 আপনার সিম বেছে নিন</h2>
+‎  <div class="tabs" id="tabs"></div>
+‎  <div class="types" id="types"></div>
+‎</section>
+‎
+‎<section class="section" id="offers">
+‎  <div class="grid" id="grid"></div>
+‎</section>
+‎<script>
+‎const SETTINGS={
+‎  whatsapp:"8801XXXXXXXXX",   // আপনার হোয়াটসঅ্যাপ নম্বর, ৮৮০ দিয়ে শুরু
+‎  bkash:"01XXXXXXXXX",
+‎  nagad:"01XXXXXXXXX",
+‎  rocket:"01XXXXXXXXXX"
+‎};
+‎
+‎const OPS={
+‎  gp:{name:"গ্রামীণফোন",color:"#00a3e0",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Grameenphone_Logo.svg/512px-Grameenphone_Logo.svg.png"},
+‎  robi:{name:"রবি",color:"#e21b23",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Robi_Axiata_Logo.svg/512px-Robi_Axiata_Logo.svg.png"},
+‎  bl:{name:"বাংলালিংক",color:"#f58220",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Banglalink_logo.svg/512px-Banglalink_logo.svg.png"},
+‎  airtel:{name:"এয়ারটেল",color:"#ed1c24",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Airtel_logo.svg/512px-Airtel_logo.svg.png"},
+‎  tt:{name:"টেলিটক",color:"#2e9e48",logo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Teletalk_logo.svg/512px-Teletalk_logo.svg.png"}
+‎};
+‎
+‎// অফারের তালিকা। এখানে দাম বা প্যাক বদলাতে পারবেন (পরের অংশে অ্যাডমিন প্যানেল আসছে)
+‎let offers=JSON.parse(localStorage.getItem('offers')||'null')||[
+‎  {id:1,op:"gp",type:"internet",title:"৫ জিবি ইন্টারনেট",price:149,validity:"৭ দিন",tag:"হট"},
+‎  {id:2,op:"gp",type:"minute",title:"১০০ মিনিট",price:99,validity:"৩০ দিন",tag:""},
+‎  {id:3,op:"gp",type:"combo",title:"১০ জিবি + ১০০ মিনিট",price:299,validity:"৩০ দিন",tag:"সেরা"},
+‎  {id:4,op:"robi",type:"internet",title:"১০ জিবি ইন্টারনেট",price:199,validity:"৩০ দিন",tag:"হট"},
+‎  {id:5,op:"robi",type:"minute",title:"২০০ মিনিট",price:149,validity:"৩০ দিন",tag:""},
+‎  {id:6,op:"bl",type:"internet",title:"১৫ জিবি ইন্টারনেট",price:249,validity:"৩০ দিন",tag:"নতুন"},
+‎  {id:7,op:"airtel",type:"combo",title:"৮ জিবি + ১৫০ মিনিট",price:229,validity:"৩০ দিন",tag:""},
+‎  {id:8,op:"tt",type:"internet",title:"৩ জিবি ইন্টারনেট",price:99,validity:"৭ দিন",tag:""}
+‎];
+‎// ওপরের দাম শুধু নমুনা। নিজের আসল দাম বসিয়ে নেবেন।
+‎
+‎const TYPES={all:"সব",internet:"ইন্টারনেট",minute:"মিনিট",combo:"কম্বো"};
+‎let curOp="all",curType="all";
+‎
+‎function bn(n){return String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d])}
+‎
+‎function drawTabs(){
+‎  const t=document.getElementById('tabs');
+‎  let h=`<button class="tab ${curOp==='all'?'on':''}" onclick="setOp('all')">সব সিম</button>`;
+‎  for(const k in OPS){h+=`<button class="tab ${curOp===k?'on':''}" onclick="setOp('${k}')"><span class="dot" style="background:${OPS[k].color}"></span>${OPS[k].name}</button>`}
+‎  t.innerHTML=h;
+‎  const y=document.getElementById('types');
+‎  y.innerHTML=Object.keys(TYPES).map(k=>`<button class="type ${curType===k?'on':''}" onclick="setType('${k}')">${TYPES[k]}</button>`).join('');
+‎}
+‎function setOp(k){curOp=k;drawTabs();drawCards()}
+‎function setType(k){curType=k;drawTabs();drawCards()}
+‎
+‎function drawCards(){
+‎  const g=document.getElementById('grid');
+‎  const list=offers.filter(o=>(curOp==='all'||o.op===curOp)&&(curType==='all'||o.type===curType));
+‎  if(!list.length){g.innerHTML='<p style="grid-column:1/-1;text-align:center">এই ধরনের অফার এখন নেই।</p>';return}
+‎  g.innerHTML=list.map((o,i)=>{
+‎    const p=OPS[o.op];
+‎    const msg=encodeURIComponent(`আসসালামু আলাইকুম, আমি ${p.name} এর "${o.title}" অফারটি নিতে চাই। দাম ${o.price} টাকা।`);
+‎    return `<div class="card" style="--c:${p.color};animation-delay:${i*0.07}s">
+‎      ${o.tag?`<div class="tag">${o.tag}</div>`:''}
+‎      <h3>${p.name}</h3>
+‎      <div style="font-weight:600">${o.title}</div>
+‎      <div class="price">৳${bn(o.price)}</div>
+‎      <div class="meta">মেয়াদ: ${o.validity}</div>
+‎      <div class="btns">
+‎        <button class="order web" style="--logo:url('${p.logo}')" onclick="openOrder(${o.id})">🛒 ওয়েবসাইটে অর্ডার নাও</button>
+‎        <a class="order wa" style="--logo:url('${p.logo}');text-align:center;text-decoration:none" target="_blank" href="https://wa.me/${SETTINGS.whatsapp}?text=${msg}">💬 হোয়াটসঅ্যাপে অর্ডার নাও</a>
+‎      </div>
+‎    </div>`}).join('');
+‎}
+‎
+‎function openOrder(id){alert('অর্ডার ফর্ম অংশ ৩-এ আসছে')}
+‎
+‎drawTabs();drawCards();
+‎</script>
+‎/* অর্ডার পপআপ */
+‎.modal{position:fixed;inset:0;background:rgba(7,24,77,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:14px}
+‎.modal.show{display:flex}
+‎.box{background:#fff;border-radius:24px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:22px;animation:pop2 .4s both;border-top:8px solid var(--blue2)}
+‎@keyframes pop2{from{opacity:0;transform:scale(.7) translateY(40px)}to{opacity:1;transform:none}}
+‎.box h3{color:var(--dark);font-size:24px;margin-bottom:4px}
+‎.sum{background:#eef5ff;border-radius:14px;padding:12px;margin:10px 0;font-weight:600}
+‎.sum b{color:var(--red)}
+‎.box label{display:block;font-weight:600;margin:12px 0 5px;font-size:15px}
+‎.box input{width:100%;padding:12px;border:2px solid #cfdcf7;border-radius:12px;font:500 16px 'Hind Siliguri';outline:none;transition:.2s}
+‎.box input:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(30,107,255,.15)}
+‎.pays{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+‎.pay{border:3px solid #dbe6fb;border-radius:14px;padding:10px 4px;text-align:center;font-weight:700;cursor:pointer;transition:.25s;background:#fff}
+‎.pay:hover{transform:translateY(-3px)}
+‎.pay.on{border-color:var(--green);background:#e9fbf1;transform:scale(1.05)}
+‎.paycolor-bkash{color:#e2136e}.paycolor-nagad{color:#f26a21}.paycolor-rocket{color:#8c3494}
+‎.paynum{background:#fff8d6;border:2px dashed #e0b800;border-radius:12px;padding:10px;margin-top:10px;text-align:center;font-size:15px;display:none}
+‎.paynum strong{display:block;font-size:22px;color:var(--dark);letter-spacing:1px}
+‎.paynum button{margin-top:6px;border:none;background:var(--dark);color:#fff;border-radius:8px;padding:5px 14px;font:600 13px 'Hind Siliguri';cursor:pointer}
+‎.sub{width:100%;margin-top:16px;border:none;border-radius:14px;padding:14px;font:700 18px 'Hind Siliguri';color:#fff;background:linear-gradient(90deg,var(--green),#0e8f46);cursor:pointer;transition:.25s}
+‎.sub:hover{transform:scale(1.03)}
+‎.close{float:right;border:none;background:#eee;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
+‎
+‎/* পেমেন্ট সেকশন */
+‎.paybox{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+‎.pcard{background:#fff;border-radius:20px;padding:20px 28px;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.15);animation:slideUp .7s both;transition:.3s;min-width:200px}
+‎.pcard:hover{transform:translateY(-8px) scale(1.04)}
+‎.pcard h3{font-size:26px;margin-bottom:6px}
+‎.pcard p{font-size:20px;font-weight:700;color:var(--dark)}
+‎
+‎/* অ্যাডমিন */
+‎.adminbtn{position:fixed;bottom:14px;left:14px;z-index:60;border:none;background:var(--dark);color:#fff;border-radius:50%;width:46px;height:46px;font-size:20px;cursor:pointer;opacity:.5;transition:.3s}
+‎.adminbtn:hover{opacity:1;transform:rotate(90deg)}
+‎.arow{display:grid;grid-template-columns:1.2fr 1.4fr .8fr .8fr auto;gap:6px;align-items:center;margin:6px 0}
+‎.arow select,.arow input{padding:8px;border:2px solid #cfdcf7;border-radius:10px;font:500 14px 'Hind Siliguri';width:100%}
+‎.arow button,.addbtn{border:none;border-radius:10px;padding:8px 12px;font:700 14px 'Hind Siliguri';cursor:pointer;color:#fff;background:var(--red)}
+‎.addbtn{background:var(--blue2);margin-top:10px;width:100%}
+‎@media(max-width:600px){.arow{grid-template-columns:1fr 1fr}}
+‎<section class="section" id="payment">
+‎  <h2>💳 পেমেন্ট করুন সহজেই</h2>
+‎  <div class="paybox" id="paybox"></div>
+‎</section>
+‎
+‎<section class="section" id="help">
+‎  <h2>🙋 সাহায্য</h2>
+‎  <div class="sum" style="max-width:640px;margin:auto;line-height:1.8">
+‎    ১) পছন্দের সিম আর অফার বেছে নিন।<br>
+‎    ২) অর্ডার নাও চাপুন, নম্বর আর পেমেন্টের মাধ্যম দিন।<br>
+‎    ৩) দেখানো নম্বরে টাকা পাঠিয়ে ট্রানজেকশন আইডি লিখুন।<br>
+‎    ৪) কিছুক্ষণের মধ্যেই অফার চালু হয়ে যাবে।
+‎  </div>
+‎</section>
+‎
+‎<section class="section" id="contact">
+‎  <h2>📞 যোগাযোগ</h2>
+‎  <p style="text-align:center"><a id="wlink" target="_blank" style="display:inline-block;background:#25d366;color:#fff;padding:12px 26px;border-radius:30px;font-weight:700;text-decoration:none">💬 হোয়াটসঅ্যাপে কথা বলুন</a></p>
+‎</section>
+‎
+‎<footer style="text-align:center;padding:26px;color:#fff;background:var(--dark);margin-top:40px">© ধামাকা অফার ইন্টারনেট অ্যান্ড মিনিট। সর্বস্বত্ব সংরক্ষিত।</footer>
+‎
+‎<!-- অর্ডার পপআপ -->
+‎<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+‎
+‎<!-- অ্যাডমিন -->
+‎<button class="adminbtn" onclick="openAdmin()" title="অ্যাডমিন">⚙</button>
+‎function openOrder(id){alert('অর্ডার ফর্ম অংশ ৩-এ আসছে')}
+‎const PAYS={bkash:{n:"বিকাশ",c:"bkash"},nagad:{n:"নগদ",c:"nagad"},rocket:{n:"রকেট",c:"rocket"}};
+‎let payPick="",curOffer=null;
+‎
+‎function drawPay(){
+‎  document.getElementById('paybox').innerHTML=Object.keys(PAYS).map((k,i)=>`<div class="pcard" style="animation-delay:${i*0.15}s"><h3 class="paycolor-${PAYS[k].c}">${PAYS[k].n}</h3><p>${SETTINGS[k]}</p><small>পার্সোনাল / সেন্ড মানি</small></div>`).join('');
+‎  document.getElementById('wlink').href='https://wa.me/'+SETTINGS.whatsapp;
+‎}
+‎
+‎function openOrder(id){
+‎  curOffer=offers.find(o=>o.id===id);payPick="";
+‎  const p=OPS[curOffer.op];
+‎  document.getElementById('mbox').innerHTML=`
+‎    <button class="close" onclick="closeModal()">✕</button>
+‎    <h3>অর্ডার করুন</h3>
+‎    <div class="sum">${p.name} · ${curOffer.title}<br>দাম: <b>৳${bn(curOffer.price)}</b> · মেয়াদ: ${curOffer.validity}</div>
+‎    <label>যে নম্বরে অফার নেবেন</label>
+‎    <input id="fnum" type="tel" maxlength="11" placeholder="01902038639">
+‎    <label>পেমেন্টের মাধ্যম</label>
+‎    <div class="pays">${Object.keys(PAYS).map(k=>`<div class="pay paycolor-${PAYS[k].c}" onclick="pickPay('${k}')" id="p_${k}">${PAYS[k].n}</div>`).join('')}</div>
+‎    <div class="paynum" id="paynum"></div>
+‎    <label>যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+‎    <input id="fsender" type="tel" maxlength="11" placeholder="01902038639">
+‎    <label>ট্রানজেকশন আইডি</label>
+‎    <input id="ftrx" placeholder="যেমন: 9A7B6C5D4E">
+‎    <button class="sub" onclick="submitOrder()">✅ অর্ডার নিশ্চিত করুন</button>`;
+‎  document.getElementById('modal').classList.add('show');
+‎}
+‎
+‎function pickPay(k){
+‎  payPick=k;
+‎  document.querySelectorAll('.pay').forEach(e=>e.classList.remove('on'));
+‎  document.getElementById('p_'+k).classList.add('on');
+‎  const b=document.getElementById('paynum');
+‎  b.style.display='block';
+‎  b.innerHTML=`${PAYS[k].n} এ এই নম্বরে ৳${bn(curOffer.price)} সেন্ড মানি করুন<strong>${SETTINGS[k]}</strong><button onclick="navigator.clipboard.writeText('${SETTINGS[k]}');this.textContent='কপি হয়েছে ✔'">নম্বর কপি করুন</button>`;
+‎}
+‎
+‎function closeModal(){document.getElementById('modal').classList.remove('show')}
+‎
+‎function submitOrder(){
+‎  const num=document.getElementById('fnum').value.trim();
+‎  const snd=document.getElementById('fsender').value.trim();
+‎  const trx=document.getElementById('ftrx').value.trim();
+‎  if(!/^01\d{9}$/.test(num)){alert('সঠিক ১১ ডিজিটের নম্বর দিন');return}
+‎  if(!payPick){alert('পেমেন্টের মাধ্যম বেছে নিন');return}
+‎  if(!/^01\d{9}$/.test(snd)){alert('যে নম্বর থেকে টাকা পাঠিয়েছেন সেটা দিন');return}
+‎  if(trx.length<6){alert('ট্রানজেকশন আইডি দিন');return}
+‎  const p=OPS[curOffer.op];
+‎  const msg=`🔔 নতুন অর্ডার\nসিম: ${p.name}\nঅফার: ${curOffer.title}\nদাম: ${curOffer.price} টাকা\nঅফার নেবে: ${num}\nপেমেন্ট: ${PAYS[payPick].n}\nপাঠানো নম্বর: ${snd}\nট্রানজেকশন আইডি: ${trx}`;
+‎  window.open('https://wa.me/'+SETTINGS.whatsapp+'?text='+encodeURIComponent(msg),'_blank');
+‎  closeModal();
+‎}
+‎
+‎/* অ্যাডমিন প্যানেল */
+‎const ADMIN_PASS="1234"; // এটা অবশ্যই বদলে নিন
+‎function saveOffers(){localStorage.setItem('offers',JSON.stringify(offers));drawCards()}
+‎
+‎function openAdmin(){
+‎  const pw=prompt('অ্যাডমিন পাসওয়ার্ড দিন');
+‎  if(pw!==ADMIN_PASS){if(pw!==null)alert('ভুল পাসওয়ার্ড');return}
+‎  drawAdmin();
+‎  document.getElementById('modal').classList.add('show');
+‎}
+‎
+‎function drawAdmin(){
+‎  const opts=k=>Object.keys(OPS).map(x=>`<option value="${x}" ${x===k?'selected':''}>${OPS[x].name}</option>`).join('');
+‎  const tps=k=>['internet','minute','combo'].map(x=>`<option value="${x}" ${x===k?'selected':''}>${TYPES[x]}</option>`).join('');
+‎  document.getElementById('mbox').innerHTML=`
+‎    <button class="close" onclick="closeModal()">✕</button>
+‎    <h3>⚙ অফার ম্যানেজ করুন</h3>
+‎    <p style="font-size:13px;margin:6px 0">বদল করলেই আপনার ব্রাউজারে সেভ হয়ে যাবে।</p>
+‎    ${offers.map(o=>`<div class="arow">
+‎      <select onchange="upd(${o.id},'op',this.value)">${opts(o.op)}</select>
+‎      <input value="${o.title}" onchange="upd(${o.id},'title',this.value)">
+‎      <input type="number" value="${o.price}" onchange="upd(${o.id},'price',+this.value)">
+‎      <input value="${o.validity}" onchange="upd(${o.id},'validity',this.value)">
+‎      <button onclick="del(${o.id})">মুছুন</button>
+‎    </div>`).join('')}
+‎    <button class="addbtn" onclick="addOffer()">➕ নতুন অফার যোগ করুন</button>`;
+‎}
+‎function upd(id,f,v){const o=offers.find(x=>x.id===id);o[f]=v;saveOffers()}
+‎function del(id){if(confirm('মুছে ফেলবেন?')){offers=offers.filter(o=>o.id!==id);saveOffers();drawAdmin()}}
+‎function addOffer(){offers.push({id:Date.now(),op:'gp',type:'internet',title:'নতুন অফার',price:100,validity:'৩০ দিন',tag:''});saveOffers();drawAdmin()}
+‎
+‎drawPay();
+‎/* লোগোর সারি */
+‎.logos{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px auto 26px;max-width:1000px}
+‎.lg{background:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;justify-content:center;min-width:130px;height:70px;box-shadow:0 8px 20px rgba(11,58,168,.2);border:3px solid #fff;animation:bounceIn .8s both,wiggle 4s ease-in-out infinite;transition:.3s}
+‎.lg img{max-width:100%;max-height:48px;object-fit:contain}
+‎.lg:nth-child(1){animation-delay:.1s,1s}.lg:nth-child(2){animation-delay:.25s,1.4s}.lg:nth-child(3){animation-delay:.4s,1.8s}.lg:nth-child(4){animation-delay:.55s,2.2s}.lg:nth-child(5){animation-delay:.7s,2.6s}
+‎.lg:hover{transform:scale(1.15) rotate(-3deg);box-shadow:0 14px 30px rgba(11,58,168,.4)}
+‎@keyframes bounceIn{0%{opacity:0;transform:scale(.3) translateY(40px)}60%{transform:scale(1.1)}100%{opacity:1;transform:none}}
+‎@keyframes wiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}}
+‎.paylogos .lg{min-width:150px}
+‎.ribbon{display:block;width:fit-content;margin:6px auto 14px;background:var(--red);color:#fff;font-weight:700;font-size:20px;padding:6px 38px;clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);animation:pulse 2.2s infinite}
+‎
+‎/* ছবিতে কার্টুনের ছোঁয়া */
+‎.hero-photo img{filter:contrast(1.12) saturate(1.35) brightness(1.05) drop-shadow(0 0 0 #fff)}
+‎.hero-photo::after{content:'';position:absolute;inset:0;border-radius:30px;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.35),transparent 45%);pointer-events:none;animation:shine 5s ease-in-out infinite}
+‎@keyframes shine{0%,100%{opacity:.3}50%{opacity:.9}}
+‎.sticker{position:absolute;font-size:34px;animation:float 3s ease-in-out infinite;z-index:2}
+‎.s1{top:-6px;left:-8px}.s2{bottom:30px;right:-10px;animation-delay:.8s}.s3{top:46%;left:-18px;animation-delay:1.5s}
+‎
+‎/* স্ক্রল করলে ভেসে আসা */
+‎.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s}
+‎.reveal.in{opacity:1;transform:none}
+‎
+‎/* নিচের বার */
+‎.bottombar{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;background:linear-gradient(90deg,var(--dark),var(--blue));color:#fff;padding:12px;font-weight:600;border-radius:16px;max-width:1200px;margin:20px auto}
+‎.bottombar span::before{content:'✔ ';color:var(--yellow)}
+‎
+‎/* ভাসমান হোয়াটসঅ্যাপ */
+‎.wafloat{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:ring 2.5s infinite}
+‎@keyframes ring{0%,100%{transform:scale(1)}10%{transform:scale(1.15) rotate(-10deg)}20%{transform:scale(1.15) rotate(10deg)}30%{transform:scale(1)}}
+‎<span class="sticker s1">⭐</span>
+‎<span class="sticker s2">⚡</span>
+‎<span class="sticker s3">💥</span>
+‎<div class="logos" id="oplogos"></div>
+‎<span class="ribbon">পেমেন্ট করুন সহজেই</span>
+‎<div class="logos paylogos" id="paylogos"></div>
+‎<div class="bottombar"><span>দ্রুত সেবা</span><span>সঠিক দামে সেরা অফার</span><span>২৪/৭ সাপোর্ট</span></div>
+‎<a class="wafloat" id="wafloat" target="_blank">💬</a>
+‎const PAYLOGO={
+‎  bkash:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/BKash_Logo.svg/512px-BKash_Logo.svg.png",
+‎  nagad:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Nagad_Logo.svg/512px-Nagad_Logo.svg.png",
+‎  rocket:"https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Rocket_logo.svg/512px-Rocket_logo.svg.png"
+‎};
+‎
+‎function fallback(img,name){img.outerHTML='<b style="font-size:18px">'+name+'</b>'}
+‎
+‎function drawLogos(){
+‎  document.getElementById('oplogos').innerHTML=Object.keys(OPS).map(k=>`<div class="lg" style="border-color:${OPS[k].color}" onclick="setOp('${k}');document.getElementById('offers').scrollIntoView({behavior:'smooth'})"><img src="${OPS[k].logo}" alt="${OPS[k].name}" onerror="fallback(this,'${OPS[k].name}')"></div>`).join('');
+‎  document.getElementById('paylogos').innerHTML=Object.keys(PAYLOGO).map(k=>`<div class="lg"><img src="${PAYLOGO[k]}" alt="${PAYS[k].n}" onerror="fallback(this,'${PAYS[k].n}')"></div>`).join('');
+‎  document.getElementById('wafloat').href='https://wa.me/'+SETTINGS.whatsapp;
+‎}
+‎
+‎/* স্ক্রল করলে ভেসে আসা */
+‎function setupReveal(){
+‎  document.querySelectorAll('.section,.bottombar').forEach(e=>e.classList.add('reveal'));
+‎  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+‎  document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+‎}
+‎
+‎/* মেনুর সক্রিয় লিংক */
+‎window.addEventListener('scroll',()=>{
+‎  const ids=['home','offers','operators','payment','help','contact'];
+‎  let cur='home';
+‎  ids.forEach(i=>{const e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<160)cur=i});
+‎  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+‎});
+‎
+‎drawLogos();setupReveal();
+‎const SETTINGS={
+‎  whatsapp:"8801902038639",
+‎  bkash:"01902038639",
+‎  nagad:"01902038639",
+‎  rocket:"019020386391"
+‎};
